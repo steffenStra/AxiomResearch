@@ -1,0 +1,25 @@
+[project]
+name = "axiom-research"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.18.4",
+    "asyncpg>=0.31.0",
+    "fastapi>=0.115",
+    "langchain-core>=1.2.14",
+    "langchain-openai>=1.1.10",
+    "openai>=2.21.0",
+    "pgvector>=0.4.2",
+    "pydantic-settings>=2.13.1",
+    "pymupdf>=1.27.1",
+    "python-multipart>=0.0.22",
+    "sqlalchemy[asyncio]>=2.0.46",
+    "uvicorn[standard]>=0.34",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.9",
+    "pytest>=8",
+    "pytest-asyncio>=0.25",
+]
