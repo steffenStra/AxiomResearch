@@ -1,52 +1,73 @@
-import { Paper, Typography, Button, Box } from '@mui/material'
+import { Box, Button, Typography } from '@mui/material'
 import { NavLink } from 'react-router'
 
 export default function Header() {
   return (
-    <Box sx={{ px: 3, pt: 2 }}>
-      <Paper
-        elevation={2}
+    <Box
+      component="header"
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        px: 3,
+        height: 56,
+        borderBottom: '1px solid',
+        borderColor: 'divider',
+        backdropFilter: 'blur(12px)',
+        bgcolor: 'rgba(255,255,255,0.85)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 100,
+      }}
+    >
+      {/* Brand */}
+      <Typography
+        fontWeight={700}
+        fontSize={15}
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          px: 3,
-          py: 1,
-          borderRadius: 3,
+          mr: 5,
+          background: 'linear-gradient(135deg, #6254E8 0%, #7C6EFA 100%)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          letterSpacing: '-0.02em',
+          whiteSpace: 'nowrap',
+          userSelect: 'none',
         }}
       >
-        <Typography
-          variant="h6"
-          fontWeight={700}
-          sx={{ color: 'primary.main', mr: 4, whiteSpace: 'nowrap' }}
-        >
-          AxiomResearch
-        </Typography>
+        AxiomResearch
+      </Typography>
 
-        <Box sx={{ display: 'flex', gap: 0.5, flexGrow: 1 }}>
-          <Button component={NavLink} to="/research" color="inherit" size="small">
-            Research
-          </Button>
-          <Button component={NavLink} to="/library" color="inherit" size="small">
-            Library
-          </Button>
-        </Box>
-
-        <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-          <Button component={NavLink} to="/signin" color="inherit" size="small">
-            Sign in
-          </Button>
+      {/* Nav links */}
+      <Box sx={{ display: 'flex', gap: 0.5, flexGrow: 1 }}>
+        {[
+          { label: 'Research', to: '/research' },
+          { label: 'Library', to: '/library' },
+        ].map(({ label, to }) => (
           <Button
+            key={to}
             component={NavLink}
-            to="/signup"
-            variant="contained"
+            to={to}
             size="small"
-            disableElevation
-            sx={{ borderRadius: 2, px: 2 }}
+            sx={{
+              fontSize: 13,
+              fontWeight: 500,
+              color: 'text.secondary',
+              px: 1.5,
+              borderRadius: 2,
+              '&.active': {
+                color: 'text.primary',
+                bgcolor: 'action.selected',
+              },
+              '&:hover': {
+                color: 'text.primary',
+                bgcolor: 'action.hover',
+              },
+            }}
           >
-            Sign up
+            {label}
           </Button>
-        </Box>
-      </Paper>
+        ))}
+      </Box>
+
     </Box>
   )
 }

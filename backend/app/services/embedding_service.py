@@ -71,6 +71,6 @@ class EmbeddingService:
         return embedded
 
     async def embed_text(self, full_text: str) -> list[EmbeddedChunk]:
-        """Convenience method: chunk a full text then embed all chunks."""
+        """chunk a full text then embed all chunks."""
         chunks = chunk_text(full_text)
         return await self._embed_chunks(chunks)

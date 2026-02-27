@@ -24,6 +24,11 @@ export interface HealthResponse {
   status: string;
 }
 
+export interface AskQuestionResponse {
+  question: string;
+  answer: string;
+}
+
 // ─── Error ────────────────────────────────────────────────────────────────────
 
 export class ApiError extends Error {
@@ -87,4 +92,18 @@ export const api = {
     delete: (id: string) =>
       request<void>(`/papers/${id}`, { method: "DELETE" }),
   },
+
+  chat: {
+    askQuestion: (question: string, paper_id?: string) =>
+      request<AskQuestionResponse>("/chat/ask_question", {
+        method: "POST",
+        body: JSON.stringify({ question, paper_id: paper_id || null }),
+      }),
+
+    research: (question: string) =>
+      request<AskQuestionResponse>("/chat/research", {
+        method: "POST",
+        body: JSON.stringify({ question }),
+      }),
+  }
 };

@@ -1,9 +1,11 @@
 import logging
 from dataclasses import dataclass, field
-
+from app.services.storage_service import UPLOAD_DIR
 import fitz  # pymupdf
 
 logger = logging.getLogger(__name__)
+
+
 
 
 @dataclass
@@ -25,13 +27,20 @@ class ParsedPDF:
 
 
 class PDFParser:
-    def __init__(self, file_path: str):
-        self.file_path = file_path
 
-    def parse(self) -> ParsedPDF:
-        logger.info("Parsing PDF: %s", self.file_path)
+    def parse(self, file_path: str) -> ParsedPDF:
+        """Parse a PDF given its full file path."""
+        logger.info("Parsing PDF: %s", file_path)
+        return self._parse_path(file_path)
 
-        with fitz.open(self.file_path) as doc:
+    def parse_by_id(self, paper_id: str) -> ParsedPDF:
+        """Parse a PDF given a paper UUID — builds the path automatically."""
+        file_path = f"{UPLOAD_DIR}/{paper_id}.pdf"
+        logger.info("Parsing PDF by id: %s -> %s", paper_id, file_path)
+        return self._parse_path(file_path)
+
+    def _parse_path(self, file_path: str) -> ParsedPDF:
+        with fitz.open(file_path) as doc:
             pages: list[ParsedPage] = []
 
             for page in doc:
@@ -50,6 +59,6 @@ class PDFParser:
 
         logger.info(
             "Parsed %d pages, %d total chars from %s",
-            result.page_count, result.total_chars, self.file_path,
+            result.page_count, result.total_chars, file_path,
         )
         return result

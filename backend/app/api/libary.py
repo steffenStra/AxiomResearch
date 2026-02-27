@@ -46,6 +46,19 @@ async def get_paper_file(paper_id: uuid.UUID, db: AsyncSession = Depends(get_db)
     return FileResponse(path, media_type="application/pdf")
 
 
+@router.delete("/{paper_id}", status_code=204)
+async def delete_paper(paper_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    paper = await LibraryService(db).fetch_paper_by_id(paper_id)
+    if not paper:
+        raise HTTPException(status_code=404, detail="Paper not found")
+    path = Path(paper.file_path)
+    if path.exists():
+        path.unlink()
+    await db.delete(paper)
+    await db.commit()
+    logger.info("Deleted paper: id=%s", paper_id)
+
+
 @router.post("")
 async def upload_paper(
     file: UploadFile = File(...),
@@ -58,10 +71,10 @@ async def upload_paper(
         raise HTTPException(status_code=400, detail="Only PDF files are accepted")
 
     # Step 1 - Store the file
-    file_path = StorageService().upload_paper(file)
+    file_path, file_id = StorageService().upload_paper(file)
 
     # Step 2 - Parse the PDF into text
-    parsed_pdf = PDFParser(file_path).parse()
+    parsed_pdf = PDFParser().parse(file_path)
 
     # Step 3 - Extract metadata via LLM
     metadata = await ExtractingService().extract(parsed_pdf.full_text)
@@ -69,9 +82,9 @@ async def upload_paper(
     # Step 4 - Chunk + embed
     embedded_chunks = await EmbeddingService().embed_text(parsed_pdf.full_text)
 
-    # Step 5 - Persist paper
+    # Step 5 - Persist Data
     paper = Paper(
-        id=uuid.uuid4(),
+        id=file_id,
         title=metadata.title,
         authors=metadata.authors,
         abstract=metadata.abstract,
@@ -80,7 +93,7 @@ async def upload_paper(
     )
     db.add(paper)
 
-    # Step 6 - Persist chunks
+
     for ec in embedded_chunks:
         db.add(Chunk(
             paper_id=paper.id,
@@ -98,3 +111,5 @@ async def upload_paper(
         "title": paper.title,
         "status": paper.status,
     }
+
+

@@ -11,7 +11,7 @@ class StorageService:
     def __init__(self):
         pass
 
-    def upload_paper(self, file:UploadFile) -> str:
+    def upload_paper(self, file:UploadFile) -> [str,str]:
         # Implement logic to save the file to disk or cloud storage
         # Return the file path or URL where the file is stored
 
@@ -22,4 +22,6 @@ class StorageService:
             shutil.copyfileobj(file.file, buffer)
 
         
-        return str(dest)
+        return str(dest), str(file_id)
+
+    
