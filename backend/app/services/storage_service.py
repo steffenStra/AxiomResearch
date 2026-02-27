@@ -8,10 +8,7 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 
 
 class StorageService:
-    def __init__(self):
-        pass
-
-    def upload_paper(self, file:UploadFile) -> [str,str]:
+    def upload_paper(self, file: UploadFile) -> tuple[str, str]:
         # Implement logic to save the file to disk or cloud storage
         # Return the file path or URL where the file is stored
 

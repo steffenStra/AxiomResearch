@@ -5,7 +5,7 @@ from collections.abc import AsyncIterator
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.libary import router as papers_router
+from app.api.library import router as papers_router
 from app.api.chat import router as chat_router
 
 

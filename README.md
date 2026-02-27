@@ -20,7 +20,7 @@ An AI-powered research paper management platform. Upload PDFs, extract metadata 
 
 ### Step 1 — Build your library
 
-![Library view](docs/Axiom_Libary.png)
+![Library view](docs/Axiom_Library.png)
 
 The **Library** is your paper management hub. The left panel lists all uploaded papers with their title, upload date, and a delete button. Clicking a paper opens its detail panel on the right, showing the extracted title, authors, and abstract — all parsed automatically from the PDF by the LLM on upload. Switch to the **Chat** tab to ask targeted questions about that specific paper.
 
@@ -69,7 +69,13 @@ cd AxiomResearch
 
 ### 2. Configure environment variables
 
-Create `backend/.env`:
+Copy the example file and fill in your values:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Edit `backend/.env`:
 
 ```env
 # Database

@@ -12,7 +12,7 @@ from app.services.storage_service import StorageService
 from app.services.parser_service import PDFParser
 from app.services.extracting_service import ExtractingService
 from app.services.embedding_service import EmbeddingService
-from app.services.libary_service import LibraryService
+from app.services.library_service import LibraryService
 
 logger = logging.getLogger(__name__)
 
